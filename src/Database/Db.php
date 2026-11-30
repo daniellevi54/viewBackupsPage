@@ -47,7 +47,7 @@ class Db
     
         $sql = "INSERT INTO lavanderias (LVD_CODIGO, LVD_DESCRITIVO, LVD_SENHA) VALUES (?, ?, ?)";
         
-        $result = ibase_query($this->connection, $sql, $lnd_id, $lnd_name, $lnd_pass);
+        $result = ibase_query($this->connection, $sql, $lnd_id, $lnd_name, $hashPassword);
         
         if (!$result){
             throw new RuntimeException("Erro ao criar lavanderia: " . ibase_errmsg());
